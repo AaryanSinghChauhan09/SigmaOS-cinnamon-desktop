@@ -1,6 +1,6 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS-cinnamon-desktop - Desktop Environment Component
-//! Inspired by Linux Mint Cinnamon and Omarchy Linux
+//! SigmaOS-native component
 //! Provides desktop environment functionality following SOLID principles
 
 #![no_std]
