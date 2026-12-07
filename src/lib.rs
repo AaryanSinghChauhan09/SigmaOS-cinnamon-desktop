@@ -102,7 +102,7 @@ mod tests {
     fn test_session_type() {
         let mut desktop = CinnamonDesktop::new();
         assert_eq!(desktop.session_type(), SessionType::Standard);
-        
+
         desktop.set_session_type(SessionType::Wayland);
         assert_eq!(desktop.session_type(), SessionType::Wayland);
     }
