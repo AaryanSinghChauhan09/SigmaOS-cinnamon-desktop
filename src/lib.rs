@@ -3,8 +3,6 @@
 //! SigmaOS-native component
 //! Provides desktop environment functionality following SOLID principles
 
-#![no_std]
-
 /// Desktop environment manager
 pub struct CinnamonDesktop {
     /// Desktop name
@@ -84,6 +82,51 @@ pub enum DesktopError {
 impl Default for CinnamonDesktop {
     fn default() -> Self {
         Self::new()
+    }
+}
+
+/// Detected session environment from the process environment.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SessionInfo {
+    /// XDG_SESSION_TYPE value (wayland/x11/tty/unspecified).
+    pub session_type: String,
+    /// XDG_CURRENT_DESKTOP value.
+    pub desktop: String,
+    /// WAYLAND_DISPLAY is set.
+    pub wayland_display: bool,
+    /// DISPLAY is set.
+    pub display: bool,
+    /// Describes the running display server socket, if any.
+    pub display_server: String,
+}
+
+/// Probe the live session environment.
+pub fn detect_session() -> SessionInfo {
+    let env = |k: &str| std::env::var(k).unwrap_or_default();
+    let wayland = env("WAYLAND_DISPLAY");
+    let display = env("DISPLAY");
+    let server = if !wayland.is_empty() {
+        format!("wayland:{wayland}")
+    } else if !display.is_empty() {
+        format!("x11:{display}")
+    } else {
+        "none".to_string()
+    };
+    SessionInfo {
+        session_type: env("XDG_SESSION_TYPE"),
+        desktop: env("XDG_CURRENT_DESKTOP"),
+        wayland_display: !wayland.is_empty(),
+        display: !display.is_empty(),
+        display_server: server,
+    }
+}
+
+/// Whether the declared SessionType matches the detected environment.
+pub fn session_matches(info: &SessionInfo, st: SessionType) -> bool {
+    match st {
+        SessionType::Wayland => info.wayland_display,
+        SessionType::X11 => info.display && !info.wayland_display,
+        _ => true,
     }
 }
 
