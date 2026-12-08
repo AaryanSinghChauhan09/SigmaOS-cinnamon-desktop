@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-cinnamon-desktop — session info CLI.
 //!
 //! Commands: info | check [wayland|x11|standard|lightweight]
