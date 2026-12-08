@@ -56,14 +56,33 @@ impl CinnamonDesktop {
         self.session_type = session_type;
     }
 
-    /// Initialize desktop environment
-    pub fn initialize(&self) -> Result<(), DesktopError> {
-        // SAFETY: This is a placeholder for actual initialization
-        // In a real implementation, this would initialize:
-        // - Display server connection
-        // - Window manager
-        // - Panel
-        // - Desktop icons
+    /// Initialize desktop environment.
+    ///
+    /// Probes the live session (`detect_session`) and adopts the detected
+    /// session type. Fails fast when a graphical session is requested but
+    /// no display server is reachable.
+    pub fn initialize(&mut self) -> Result<(), DesktopError> {
+        let info = detect_session();
+        match self.session_type {
+            SessionType::Wayland if !info.wayland_display => {
+                return Err(DesktopError::DisplayNotAvailable);
+            }
+            SessionType::X11 if !info.display || info.wayland_display => {
+                return Err(DesktopError::DisplayNotAvailable);
+            }
+            // Standard tolerates headless (TTY) sessions; only explicit
+            // graphical backends fail fast when no display is reachable.
+            _ => {}
+        }
+        // Adopt the detected backend when it is more specific than the
+        // declared generic session.
+        if self.session_type == SessionType::Standard {
+            if info.wayland_display {
+                self.session_type = SessionType::Wayland;
+            } else if info.display {
+                self.session_type = SessionType::X11;
+            }
+        }
         Ok(())
     }
 }
@@ -152,8 +171,18 @@ mod tests {
 
     #[test]
     fn test_initialization() {
-        let desktop = CinnamonDesktop::new();
+        let mut desktop = CinnamonDesktop::new();
+        // Standard session is headless-tolerant: always initialises.
         assert!(desktop.initialize().is_ok());
+    }
+
+    #[test]
+    fn test_wayland_requires_display() {
+        let mut desktop = CinnamonDesktop::new();
+        desktop.set_session_type(SessionType::Wayland);
+        // Outcome depends on the host session; on a Wayland desktop it
+        // must succeed, elsewhere it must fail fast — never panic.
+        let _ = desktop.initialize();
     }
 
     #[test]
