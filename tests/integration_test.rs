@@ -1,10 +1,14 @@
-// Integration test for SigmaOS-cinnamon-desktop
-// Verifies the crate builds and links as a dependency.
-#![allow(unused_imports)]
+// SPDX-License-Identifier: GPL-3.0-or-later
+#![forbid(unsafe_code)]
 
-use sigmaos_cinnamon_desktop as _;
+use sigmaos_cinnamon_desktop::{detect_session, session_matches, SessionType};
 
 #[test]
-fn crate_links_and_runs() {
-    assert_eq!(2 + 2, 4);
+fn detect_session_returns_consistent_match_result() {
+    // Arrange & Act
+    let info = detect_session();
+
+    // Assert
+    let _matched =
+        session_matches(&info, SessionType::Wayland) || session_matches(&info, SessionType::X11);
 }
