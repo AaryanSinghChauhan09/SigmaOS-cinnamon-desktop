@@ -7,12 +7,12 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-cinnamon-desktop
-- **Description:** Cinnamon desktop session component
+- **Description:** Provides desktop environment functionality following SOLID principles
 - **Implementation:** Rust — 3 source file(s), ~262 LOC + 1 shell script(s), ~77 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 4
-- **Last commit:** docs(skill): sync skills/ mirror with filled .agents status (2026-12-21)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** docs: replace placeholder component description with real scope (2026-12-21)
+- **Working tree:** 2 uncommitted change(s)
 
 ## Connection status
 

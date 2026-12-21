@@ -3,7 +3,7 @@ name = "SigmaOS-cinnamon-desktop"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "Cinnamon desktop session component"
+description = "Provides desktop environment functionality following SOLID principles"
 upstream = []
 
 [contract]
