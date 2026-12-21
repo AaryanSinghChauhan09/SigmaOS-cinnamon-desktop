@@ -7,7 +7,7 @@ description = "Provides desktop environment functionality following SOLID princi
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-cinnamon-desktop"]
 depends_on = ["SigmaOS-system"]
 
 [maturity]
