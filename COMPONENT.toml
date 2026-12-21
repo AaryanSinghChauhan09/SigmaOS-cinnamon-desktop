@@ -3,7 +3,7 @@ name = "SigmaOS-cinnamon-desktop"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "Cinnamon desktop component for SigmaOS"
+description = "Cinnamon desktop session component"
 upstream = []
 
 [contract]

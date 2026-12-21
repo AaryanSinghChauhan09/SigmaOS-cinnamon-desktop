@@ -7,11 +7,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-cinnamon-desktop
-- **Description:** Cinnamon desktop component for SigmaOS
+- **Description:** Cinnamon desktop session component
 - **Implementation:** Rust — 3 source file(s), ~262 LOC + 1 shell script(s), ~77 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 4
-- **Last commit:** docs: add declared dependency links to README (2026-12-21)
+- **Last commit:** docs(skill): sync skills/ mirror with filled .agents status (2026-12-21)
 - **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
