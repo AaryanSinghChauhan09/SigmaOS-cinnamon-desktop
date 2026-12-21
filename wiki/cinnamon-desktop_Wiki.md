@@ -1,6 +1,6 @@
 # SigmaOS-cinnamon-desktop Component Wiki
 
-Cinnamon desktop component for SigmaOS
+Provides desktop environment functionality following SOLID principles
 
 ## Component contract
 
