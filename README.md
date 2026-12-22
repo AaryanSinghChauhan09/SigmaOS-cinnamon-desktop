@@ -1,6 +1,6 @@
 # SigmaOS-cinnamon-desktop
 
-- **Description:** Cinnamon desktop component for SigmaOS
+- **Description:** Provides desktop environment functionality following SOLID principles
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~248 non-empty LOC
 - **Tests:** `tests/` present
