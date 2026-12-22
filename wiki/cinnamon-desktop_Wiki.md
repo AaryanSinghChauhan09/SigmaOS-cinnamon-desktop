@@ -4,7 +4,7 @@ Provides desktop environment functionality following SOLID principles
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-cinnamon-desktop`
 - **Depends on:** SigmaOS-system
 - **Maturity:** Implemented
 - **Language:** rust
