@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: Provides desktop environment functionality following SOLID principles
- Provides desktop environment functionality following SOLID principles
+ SigmaOS component: Provides desktop environment functionality following SOLID principles
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
