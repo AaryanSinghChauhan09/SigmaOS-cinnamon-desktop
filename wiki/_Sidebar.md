@@ -2,6 +2,7 @@
 
 - [Home](Home.md)
 - [cinnamon-desktop_Wiki](cinnamon-desktop_Wiki.md) — SigmaOS-cinnamon-desktop Component Wiki
+- [Development-Plan](Development-Plan.md) — SigmaOS-cinnamon-desktop — Development Plan
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-cinnamon-desktop — Regression Matrix
 - [SIGMAOS-CINNAMON-DESKTOP_Wiki](SIGMAOS-CINNAMON-DESKTOP_Wiki.md) — SigmaOS-SigmaOS-cinnamon-desktop Component Wiki
 
